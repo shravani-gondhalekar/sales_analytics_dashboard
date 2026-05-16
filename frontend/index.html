@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Analytics Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">SA</span>
+        <div>
+          <strong>Sales Analytics</strong>
+          <small>FastAPI + MySQL</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#upload">Upload</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#prediction">Prediction</a>
+        <a href="#reports">Reports</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="overview">
+        <div>
+          <p class="eyebrow">Business intelligence dashboard</p>
+          <h1>Sales Analytics Dashboard</h1>
+        </div>
+        <div class="top-actions" id="reports">
+          <button class="button secondary" id="exportCsvBtn">Export CSV</button>
+          <button class="button secondary" id="exportPdfBtn">Export PDF</button>
+        </div>
+      </header>
+
+      <section class="panel upload-panel" id="upload">
+        <div>
+          <h2>Upload Sales Data</h2>
+          <p class="muted">CSV, XLS, or XLSX with date and sales columns.</p>
+        </div>
+        <form id="uploadForm" class="upload-form">
+          <input type="file" id="salesFile" accept=".csv,.xls,.xlsx" required />
+          <button class="button primary" type="submit">Upload File</button>
+        </form>
+      </section>
+
+      <section class="panel filters">
+        <label>
+          Start Date
+          <input type="date" id="startDate" />
+        </label>
+        <label>
+          End Date
+          <input type="date" id="endDate" />
+        </label>
+        <label>
+          Category
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label>
+          Region
+          <select id="regionFilter">
+            <option value="">All regions</option>
+          </select>
+        </label>
+        <button class="button primary" id="applyFiltersBtn">Apply</button>
+        <button class="button ghost" id="resetFiltersBtn">Reset</button>
+        <p class="filter-hint" id="dateRangeHint">Upload data to enable date filters.</p>
+      </section>
+
+      <div id="statusMessage" class="status hidden"></div>
+
+      <section class="metric-grid" aria-label="Dashboard metrics">
+        <article class="metric-card">
+          <span>Total Revenue</span>
+          <strong id="totalRevenue">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Total Orders</span>
+          <strong id="totalOrders">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Average Sales</span>
+          <strong id="averageSales">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Best Category</span>
+          <strong id="bestCategory">N/A</strong>
+        </article>
+      </section>
+
+      <section class="chart-grid" id="analytics">
+        <article class="panel chart-panel wide">
+          <div class="panel-title">
+            <h2>Monthly Sales Trend</h2>
+            <span>Sales and profit over time</span>
+          </div>
+          <canvas id="monthlyTrendChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-title">
+            <h2>Top Products</h2>
+            <span>Revenue leaders</span>
+          </div>
+          <canvas id="topProductsChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-title">
+            <h2>Category Revenue</h2>
+            <span>Revenue mix</span>
+          </div>
+          <canvas id="categoryChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-title">
+            <h2>Region Sales</h2>
+            <span>Market performance</span>
+          </div>
+          <canvas id="regionChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-title">
+            <h2>Profit Analysis</h2>
+            <span>Profit margin by category</span>
+          </div>
+          <canvas id="profitChart"></canvas>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel table-panel">
+          <div class="panel-title">
+            <h2>Recent Sales</h2>
+            <span>Latest cleaned rows</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Date</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Region</th>
+                  <th>Sales</th>
+                  <th>Profit</th>
+                </tr>
+              </thead>
+              <tbody id="salesRows">
+                <tr>
+                  <td colspan="7">Upload a dataset to load sales rows.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel prediction-panel" id="prediction">
+          <div class="panel-title">
+            <h2>Sales Prediction</h2>
+            <span>Linear Regression or Random Forest</span>
+          </div>
+          <label>
+            Model
+            <select id="modelName">
+              <option value="linear_regression">Linear Regression</option>
+              <option value="random_forest">Random Forest</option>
+            </select>
+          </label>
+          <label>
+            Forecast Months
+            <input type="number" id="forecastMonths" min="1" max="12" value="3" />
+          </label>
+          <button class="button primary" id="predictBtn">Run Prediction</button>
+          <div class="prediction-result">
+            <div>
+              <span>MAE</span>
+              <strong id="maeValue">0</strong>
+            </div>
+            <div>
+              <span>RMSE</span>
+              <strong id="rmseValue">0</strong>
+            </div>
+          </div>
+          <ul id="predictionList" class="prediction-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
