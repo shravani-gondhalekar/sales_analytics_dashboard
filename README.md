@@ -1,7 +1,4 @@
 # Sales Analytics Dashboard
-
-A resume-ready full-stack analytics project built with Python, FastAPI, MySQL, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, HTML, CSS, JavaScript, and REST APIs.
-
 The dashboard lets users upload sales CSV/Excel files, clean the data, store it in MySQL, view business insights, export reports, and run a simple sales forecast.
 
 ## Core Features
