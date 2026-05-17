@@ -162,17 +162,6 @@ region=North
 - Add README, screenshots, and resume bullets.
 - Deploy backend and database using a cloud platform.
 
-## Suggested Dataset
-
-Use the included `data/sample_sales.csv` for demos and development.
-
-For a stronger GitHub project, you can also test with a public "Superstore Sales" or "Global Superstore" dataset. Make sure the dataset has at least these columns, or close equivalents:
-
-```text
-order_date, order_id, product, category, region, quantity, sales, profit
-```
-
-The backend includes column mapping for common names like `Order Date`, `Product Name`, `Revenue`, `Amount`, and `State`.
 
 ## Development Flow
 
@@ -183,29 +172,3 @@ The backend includes column mapping for common names like `Order Date`, `Product
 5. Validate with filters and exports.
 6. Commit the feature with a clear Git message.
 
-Example Git flow:
-
-```bash
-git init
-git add .
-git commit -m "Initial sales analytics dashboard"
-git branch -M main
-git remote add origin <your-repo-url>
-git push -u origin main
-```
-
-## Deployment Suggestions
-
-- Backend: Render, Railway, Fly.io, AWS Elastic Beanstalk, or Azure App Service.
-- Database: Railway MySQL, PlanetScale, AWS RDS MySQL, or Azure Database for MySQL.
-- Frontend: served by FastAPI in this project, so no separate frontend hosting is required.
-- Production checklist: set environment variables, disable debug settings, configure CORS, use managed MySQL, and add a proper domain.
-
-## Resume Bullets
-
-- Built a full-stack Sales Analytics Dashboard using FastAPI, MySQL, Pandas, Scikit-learn, and JavaScript to analyze uploaded sales datasets.
-- Implemented automated data cleaning, EDA APIs, dynamic filtering, business KPI cards, chart visualizations, and CSV/PDF report exports.
-- Developed a machine learning sales forecasting module using Linear Regression and Random Forest with MAE/RMSE evaluation.
-- Designed modular backend architecture with SQLAlchemy models, service layers, Pydantic schemas, and REST API routing.
-
-More interview preparation is available in `docs/resume_and_interview.md`.
